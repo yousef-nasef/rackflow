@@ -1,0 +1,5 @@
+#include "resource.h"
+
+IDR_VST3_BINARY     RCDATA "../dist/RackFlow.vst3/Contents/x86_64-win/RackFlow.vst3"
+IDR_VST3_MODULEINFO RCDATA "../dist/RackFlow.vst3/Contents/Resources/moduleinfo.json"
+IDR_STANDALONE_EXE  RCDATA "../dist/RackFlow.exe"

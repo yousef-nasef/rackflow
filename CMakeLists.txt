@@ -132,3 +132,19 @@ target_link_libraries(RackFlowSelfTest
         juce::juce_recommended_config_flags
         juce::juce_recommended_warning_flags
 )
+
+# Optional single-file Windows GUI installer (embeds built dist/RackFlow.vst3 + dist/RackFlow.exe)
+if(WIN32
+   AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/dist/RackFlow.vst3/Contents/x86_64-win/RackFlow.vst3"
+   AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/dist/RackFlow.vst3/Contents/Resources/moduleinfo.json"
+   AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/dist/RackFlow.exe")
+    add_executable(RackFlowInstaller WIN32 EXCLUDE_FROM_ALL
+        Installer/RackFlowInstaller.cpp
+        Installer/RackFlowInstaller.rc
+        Installer/resource.h
+    )
+    target_include_directories(RackFlowInstaller PRIVATE Installer)
+    target_compile_definitions(RackFlowInstaller PRIVATE UNICODE _UNICODE)
+    target_link_libraries(RackFlowInstaller PRIVATE comctl32 shell32 ole32 uuid gdi32 user32)
+    set_target_properties(RackFlowInstaller PROPERTIES OUTPUT_NAME "RackFlow-Setup-v1.0.0")
+endif()
